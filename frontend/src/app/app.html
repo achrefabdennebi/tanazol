@@ -1,0 +1,23 @@
+<main>
+  <output>{{ display() }}</output>
+  <form ngNativeValidate (ngSubmit)="submit()">
+    <label>
+      Hours
+      <input
+        type="number"
+        name="hours"
+        min="0.01"
+        max="99"
+        step="any"
+        required
+        [(ngModel)]="hours"
+        [disabled]="active()"
+      />
+    </label>
+    <div>
+      <button type="submit">{{ label() }}</button>
+      <button type="button" (click)="reset()">Reset</button>
+    </div>
+  </form>
+  <p class="error" role="alert">{{ error() }}</p>
+</main>

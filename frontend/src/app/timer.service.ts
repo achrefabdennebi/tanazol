@@ -1,0 +1,40 @@
+import { DestroyRef, Injectable, inject, signal } from '@angular/core';
+
+export type Status = 'idle' | 'running' | 'paused' | 'finished';
+export type TimerState = { status: Status; remainingSeconds: number };
+
+// Injected by Wails at runtime.
+declare global {
+  interface Window {
+    go: {
+      main: {
+        App: {
+          Start(hours: number): Promise<void>;
+          Pause(): Promise<void>;
+          Resume(): Promise<void>;
+          Reset(): Promise<void>;
+        };
+      };
+    };
+    runtime: {
+      EventsOnMultiple(name: string, cb: (s: TimerState) => void, max: number): () => void;
+    };
+  }
+}
+
+/** The only place that talks to the Go backend. */
+@Injectable({ providedIn: 'root' })
+export class TimerService {
+  private readonly current = signal<TimerState>({ status: 'idle', remainingSeconds: 0 });
+  readonly state = this.current.asReadonly();
+
+  constructor() {
+    const off = window.runtime.EventsOnMultiple('timer:state', (s) => this.current.set(s), -1);
+    inject(DestroyRef).onDestroy(off);
+  }
+
+  start = (hours: number) => window.go.main.App.Start(hours);
+  pause = () => window.go.main.App.Pause();
+  resume = () => window.go.main.App.Resume();
+  reset = () => window.go.main.App.Reset();
+}
