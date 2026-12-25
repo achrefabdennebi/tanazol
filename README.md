@@ -40,6 +40,7 @@ main.go, app.go        Wails app and bindings
 window.go              reduce, restore and close the window
 internal/countdown/    timer logic and tests
 frontend/              Angular app
+frontend/public/logo.svg   logo; favicon.ico and the icons in build/ are rendered from it
 ```
 
 ## Status
