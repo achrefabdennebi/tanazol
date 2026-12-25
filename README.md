@@ -1,3 +1,5 @@
+<img src="frontend/public/logo.svg" alt="Tanazol logo" width="96">
+
 # Tanazol
 
 A desktop countdown timer built with [Wails](https://wails.io) (Go) and Angular.
