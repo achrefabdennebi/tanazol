@@ -20,8 +20,7 @@ header svg { color: var(--muted-foreground); }
 header span { flex: 1; margin-left: .25rem; }
 
 main { margin: auto; }
-footer { height: 1.5rem; padding-bottom: 1.25rem; font-size: 1.25rem; line-height: 1.5rem; text-align: center; }
-.percent { color: var(--muted-foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
+footer { height: 1.5rem; padding: 0 1.25rem 1rem; color: var(--muted-foreground); font-size: 1.25rem; font-weight: 500; line-height: 1.5rem; font-variant-numeric: tabular-nums; text-align: right; }
 form { display: grid; justify-items: center; gap: 2rem; }
 output { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -.04em; }
 main output { font-size: min(8rem, 21vw); line-height: 1; }
@@ -59,7 +58,9 @@ button:focus-visible { outline: 3px solid color-mix(in srgb, var(--ring) 60%, tr
 
 .toast { box-sizing: border-box; height: 100%; padding: 0 .75rem 0 1.25rem; border: 1px solid var(--border); }
 .toast output { font-size: 2.25rem; }
-.toast .percent { flex: 1; margin-left: .25rem; font-size: .75rem; }
+.toast .icon:first-of-type { margin-left: auto; }
+.badge { padding: .125rem .375rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--surface); font-size: .6875rem; font-weight: 500; line-height: 1rem; font-variant-numeric: tabular-nums; }
+.toast .badge { margin-left: .25rem; }
 
 .icon { --wails-draggable: no-drag; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: calc(var(--radius) - 2px); background: none; }
 .icon:hover { background: var(--accent); }

@@ -13,7 +13,7 @@ const (
 	windowMinWidth  = 480
 	windowMinHeight = 420
 
-	toastWidth  = 280
+	toastWidth  = 312
 	toastHeight = 72
 	toastMargin = 16
 )
