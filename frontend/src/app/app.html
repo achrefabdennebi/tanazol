@@ -2,7 +2,12 @@
   <div class="toast">
     <output>{{ display() }}</output>
     @if (percent(); as percent) {
-      <span class="badge">{{ percent }}</span>
+      <span class="badge"
+        ><svg viewBox="0 0 24 24" role="img" [attr.aria-label]="indicator().label">
+          <path [attr.d]="indicator().path" />
+        </svg>
+        {{ percent }}</span
+      >
     }
     <button type="button" class="icon" aria-label="Restore" title="Restore" (click)="restore()">
       <svg viewBox="0 0 24 24"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" /></svg>
@@ -54,10 +59,7 @@
           }
         </fieldset>
       } @else {
-        <div class="clock">
-          <p class="status">{{ caption() }}</p>
-          <output>{{ display() }}</output>
-        </div>
+        <output>{{ display() }}</output>
       }
       <div class="actions">
         <button type="submit" class="button primary" [title]="active() ? 'Space' : 'Enter'">
@@ -82,5 +84,12 @@
       <p class="error" role="alert">{{ error() }}</p>
     </form>
   </main>
-  <footer>{{ percent() }}</footer>
+  <footer>
+    @if (percent(); as percent) {
+      <svg viewBox="0 0 24 24" role="img" [attr.aria-label]="indicator().label">
+        <path [attr.d]="indicator().path" />
+      </svg>
+      {{ percent }}
+    }
+  </footer>
 }
