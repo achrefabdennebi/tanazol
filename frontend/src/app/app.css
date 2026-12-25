@@ -13,9 +13,8 @@
 
 /* The window has no native frame: these are what the user drags it by. */
 header, .toast { --wails-draggable: drag; display: flex; align-items: center; gap: .25rem; user-select: none; cursor: default; }
-header { padding: .5rem .5rem .5rem 1rem; font-size: .875rem; font-weight: 500; }
-header img { width: 1.25rem; height: 1.25rem; }
-header span { flex: 1; margin-left: .25rem; }
+header { padding: .5rem .5rem .5rem 1rem; }
+header img { width: 1.25rem; height: 1.25rem; margin-right: auto; }
 
 main { flex: 1; display: grid; place-items: center; }
 .clickable { cursor: pointer; user-select: none; }
