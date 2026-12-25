@@ -1,4 +1,4 @@
-module timer-app
+module tanazol
 
 go 1.26.0
 

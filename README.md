@@ -1,4 +1,4 @@
-# timer-app
+# Tanazol
 
 A desktop countdown timer built with [Wails](https://wails.io) (Go) and Angular.
 Set a duration in hours, minutes and seconds, and get a notification when it reaches zero.
