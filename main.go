@@ -15,7 +15,7 @@ var assets embed.FS
 func main() {
 	app := NewApp()
 	err := wails.Run(&options.App{
-		Title:       "Timer",
+		Title:       "Tanazol",
 		Width:       windowWidth,
 		Height:      windowHeight,
 		MinWidth:    windowMinWidth,

@@ -7,7 +7,7 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"timer-app/internal/countdown"
+	"tanazol/internal/countdown"
 )
 
 type App struct {
