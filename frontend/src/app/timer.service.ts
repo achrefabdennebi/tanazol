@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 
 export type Status = 'idle' | 'running' | 'paused' | 'finished';
-export type TimerState = { status: Status; remainingSeconds: number };
+export type TimerState = { status: Status; remainingSeconds: number; totalSeconds: number };
 
 // Injected by Wails at runtime.
 declare global {
@@ -25,7 +25,11 @@ declare global {
 /** The only place that talks to the Go backend. */
 @Injectable({ providedIn: 'root' })
 export class TimerService {
-  private readonly current = signal<TimerState>({ status: 'idle', remainingSeconds: 0 });
+  private readonly current = signal<TimerState>({
+    status: 'idle',
+    remainingSeconds: 0,
+    totalSeconds: 0,
+  });
   readonly state = this.current.asReadonly();
 
   constructor() {
