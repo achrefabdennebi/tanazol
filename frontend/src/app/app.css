@@ -19,11 +19,11 @@ header span { flex: 1; margin-left: .25rem; }
 
 main { flex: 1; display: grid; place-items: center; }
 .clickable { cursor: pointer; user-select: none; }
-footer { display: flex; align-items: center; justify-content: space-between; height: 1.5rem; padding: 0 1.25rem 1rem; color: var(--muted-foreground); font-size: 1.25rem; font-weight: 500; line-height: 1.5rem; font-variant-numeric: tabular-nums; }
-.progress { display: flex; align-items: center; gap: .5rem; }
-.progress svg { width: 1.25rem; height: 1.25rem; }
+footer { display: flex; align-items: center; justify-content: space-between; height: 1.5rem; padding: 0 1.25rem 1rem; color: var(--muted-foreground); line-height: 1.5rem; font-variant-numeric: tabular-nums; }
+.progress { display: flex; align-items: center; gap: .375rem; font-size: .875rem; font-weight: 700; }
+.progress svg { stroke-width: 2.5; }
 
-.keys { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: .75rem; user-select: none; cursor: default; }
+.keys { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: .75rem; font-weight: 500; user-select: none; cursor: default; }
 .keys li { display: flex; align-items: center; gap: .375rem; transition: opacity .15s; }
 .keys .off { opacity: .4; }
 kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; box-sizing: border-box; padding: 0 .375rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 4px); background: var(--surface); color: var(--foreground); font: inherit; font-size: .6875rem; }
