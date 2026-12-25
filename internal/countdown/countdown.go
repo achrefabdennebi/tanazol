@@ -23,6 +23,7 @@ const MaxHours = 99.0
 type State struct {
 	Status           Status `json:"status"`
 	RemainingSeconds int    `json:"remainingSeconds"`
+	TotalSeconds     int    `json:"totalSeconds"` // duration set at Start, 0 when idle
 }
 
 type Countdown struct {
@@ -31,6 +32,7 @@ type Countdown struct {
 	status    Status
 	deadline  time.Time
 	remaining time.Duration
+	total     time.Duration
 }
 
 func New() *Countdown {
@@ -54,6 +56,7 @@ func (c *Countdown) Start(hours float64) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.deadline = c.now().Add(d)
+	c.total = d
 	c.status = Running
 	return nil
 }
@@ -87,6 +90,7 @@ func (c *Countdown) Reset() {
 	defer c.mu.Unlock()
 	c.status = Idle
 	c.remaining = 0
+	c.total = 0
 }
 
 // Tick returns the current state. justFinished is true exactly once,
@@ -106,5 +110,9 @@ func (c *Countdown) Tick() (state State, justFinished bool) {
 	case Paused:
 		left = c.remaining
 	}
-	return State{c.status, int(math.Ceil(left.Seconds()))}, justFinished
+	return State{
+		Status:           c.status,
+		RemainingSeconds: int(math.Ceil(left.Seconds())),
+		TotalSeconds:     int(math.Ceil(c.total.Seconds())),
+	}, justFinished
 }

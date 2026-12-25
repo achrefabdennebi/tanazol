@@ -1,1 +1,5 @@
+:host { display: grid; place-items: center; width: 100%; min-height: 100vh; transition: background-color .3s linear; }
+/* The tint is always light, so keep text and controls dark even in dark mode. */
+:host(.tinted) { color: #111; color-scheme: light; }
 .error { color: #d33; min-height: 1.2em; }
+:host(.tinted) .error { color: inherit; }

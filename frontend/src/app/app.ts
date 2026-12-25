@@ -7,6 +7,10 @@ import { TimerService } from './timer.service';
   imports: [FormsModule],
   styleUrl: './app.css',
   templateUrl: './app.html',
+  host: {
+    '[class.tinted]': 'background() !== null',
+    '[style.background-color]': 'background()',
+  },
 })
 export class App {
   private readonly timer = inject(TimerService);
@@ -26,6 +30,13 @@ export class App {
     return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60]
       .map((n) => String(n).padStart(2, '0'))
       .join(':');
+  });
+
+  /** Green (hue 120) at the start, through yellow, to red (hue 0) at the end. */
+  protected readonly background = computed(() => {
+    const { status, remainingSeconds, totalSeconds } = this.timer.state();
+    if (status === 'idle' || totalSeconds <= 0) return null;
+    return `hsl(${(120 * remainingSeconds) / totalSeconds} 75% 60%)`;
   });
 
   protected async submit() {
