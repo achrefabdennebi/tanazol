@@ -20,8 +20,8 @@ Set a duration in hours, minutes and seconds, and get a notification when it rea
 
 ## Getting started
 ```sh
-git clone https://github.com/achrefabdennebi/timer-app
-cd timer-app
+git clone https://github.com/achrefabdennebi/tanazol
+cd tanazol
 go mod tidy
 wails dev
 ```
