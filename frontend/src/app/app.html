@@ -27,8 +27,8 @@
       <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
     </button>
   </header>
-  <main>
-    <form (submit)="$event.preventDefault(); submit()">
+  <main [class.clickable]="active()" (click)="toggle()">
+    <div class="content">
       @if (status() === 'idle') {
         <fieldset aria-label="Duration">
           @for (field of fields; track field.name) {
@@ -58,35 +58,32 @@
       } @else {
         <output>{{ display() }}</output>
       }
-      <div class="actions">
-        <button type="submit" class="button primary" [title]="active() ? 'Space' : 'Enter'">
-          <svg viewBox="0 0 24 24">
-            @if (status() === 'running') {
-              <path d="M8 5v14M16 5v14" />
-            } @else {
-              <path d="m6 3 14 9-14 9z" />
-            }
-          </svg>
-          {{ label() }}
-        </button>
-        @if (status() !== 'idle') {
-          <button type="button" class="button outline" title="Esc" (click)="reset()">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5" />
-            </svg>
-            Reset
-          </button>
-        }
-      </div>
       <p class="error" role="alert">{{ error() }}</p>
-    </form>
+    </div>
   </main>
   <footer>
+    <ul class="keys" aria-label="Keyboard shortcuts">
+      <li [class.off]="active()">
+        <kbd aria-label="Enter">
+          <svg viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4M9 10l-5 5 5 5" /></svg>
+        </kbd>
+        Start
+      </li>
+      <li [class.off]="!active()">
+        <kbd aria-label="Space">
+          <svg viewBox="0 0 24 24"><path d="M22 13v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3" /></svg>
+        </kbd>
+        Stop / Resume
+      </li>
+      <li [class.off]="status() === 'idle'"><kbd>Esc</kbd> Reset</li>
+    </ul>
     @if (percent(); as percent) {
-      <svg viewBox="0 0 24 24" role="img" [attr.aria-label]="indicator().label">
-        <path [attr.d]="indicator().path" />
-      </svg>
-      {{ percent }}
+      <span class="progress">
+        <svg viewBox="0 0 24 24" role="img" [attr.aria-label]="indicator().label">
+          <path [attr.d]="indicator().path" />
+        </svg>
+        {{ percent }}
+      </span>
     }
   </footer>
 }
