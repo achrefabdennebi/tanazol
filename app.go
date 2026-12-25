@@ -13,6 +13,10 @@ import (
 type App struct {
 	ctx   context.Context
 	timer *countdown.Countdown
+
+	// Window state, see window.go.
+	reduced               bool
+	fullWidth, fullHeight int
 }
 
 func NewApp() *App {
@@ -65,7 +69,9 @@ func (a *App) notify() {
 
 // The methods below are callable from the frontend.
 
-func (a *App) Start(hours float64) error { return a.timer.Start(hours) }
-func (a *App) Pause()                    { a.timer.Pause() }
-func (a *App) Resume()                   { a.timer.Resume() }
-func (a *App) Reset()                    { a.timer.Reset() }
+func (a *App) Start(hours, minutes, seconds int) error {
+	return a.timer.Start(hours, minutes, seconds)
+}
+func (a *App) Pause()  { a.timer.Pause() }
+func (a *App) Resume() { a.timer.Resume() }
+func (a *App) Reset()  { a.timer.Reset() }

@@ -9,10 +9,13 @@ declare global {
     go: {
       main: {
         App: {
-          Start(hours: number): Promise<void>;
+          Start(hours: number, minutes: number, seconds: number): Promise<void>;
           Pause(): Promise<void>;
           Resume(): Promise<void>;
           Reset(): Promise<void>;
+          Reduce(workWidth: number, workHeight: number): Promise<void>;
+          Restore(workWidth: number, workHeight: number): Promise<void>;
+          Close(): Promise<void>;
         };
       };
     };
@@ -37,8 +40,12 @@ export class TimerService {
     inject(DestroyRef).onDestroy(off);
   }
 
-  start = (hours: number) => window.go.main.App.Start(hours);
+  start = (hours: number, minutes: number, seconds: number) =>
+    window.go.main.App.Start(hours, minutes, seconds);
   pause = () => window.go.main.App.Pause();
   resume = () => window.go.main.App.Resume();
   reset = () => window.go.main.App.Reset();
+  reduce = () => window.go.main.App.Reduce(screen.availWidth, screen.availHeight);
+  restore = () => window.go.main.App.Restore(screen.availWidth, screen.availHeight);
+  close = () => window.go.main.App.Close();
 }

@@ -1,10 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { TimerService } from './timer.service';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const field = (name: string, max: number, initial: number) => ({
+  name,
+  max,
+  value: signal(pad(initial)),
+});
+type Field = ReturnType<typeof field>;
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
   styleUrl: './app.css',
   templateUrl: './app.html',
   host: {
@@ -15,21 +21,27 @@ import { TimerService } from './timer.service';
 export class App {
   private readonly timer = inject(TimerService);
 
-  protected hours = 1;
+  protected readonly pad = pad;
+  protected readonly fields = [
+    field('Hours', 99, 1),
+    field('Minutes', 59, 0),
+    field('Seconds', 59, 0),
+  ];
   protected readonly error = signal('');
+  protected readonly reduced = signal(false);
 
-  private readonly status = computed(() => this.timer.state().status);
-  protected readonly active = computed(
-    () => this.status() === 'running' || this.status() === 'paused',
+  protected readonly status = computed(() => this.timer.state().status);
+  protected readonly label = computed(
+    () =>
+      ({ idle: 'Start', running: 'Pause', paused: 'Resume', finished: 'Restart' })[this.status()],
   );
-  protected readonly label = computed(() =>
-    this.status() === 'running' ? 'Pause' : this.status() === 'paused' ? 'Resume' : 'Start',
+  protected readonly caption = computed(
+    () =>
+      ({ idle: '', running: 'Time left', paused: 'Paused', finished: "Time's up" })[this.status()],
   );
   protected readonly display = computed(() => {
     const s = this.timer.state().remainingSeconds;
-    return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60]
-      .map((n) => String(n).padStart(2, '0'))
-      .join(':');
+    return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(pad).join(':');
   });
 
   /** Green (hue 120) at the start, through yellow, to red (hue 0) at the end. */
@@ -39,18 +51,49 @@ export class App {
     return `hsl(${(120 * remainingSeconds) / totalSeconds} 75% 60%)`;
   });
 
+  /** Keeps the last two digits, so typing into a full field still works. */
+  protected edit(field: Field, input: HTMLInputElement) {
+    input.value = input.value.replace(/\D/g, '').slice(-2);
+    field.value.set(input.value);
+    this.error.set('');
+  }
+
+  protected step(field: Field, by: number, event: Event) {
+    event.preventDefault();
+    const size = field.max + 1;
+    field.value.set(pad((Number(field.value()) + by + size) % size));
+    this.error.set('');
+  }
+
   protected async submit() {
     this.error.set('');
     try {
       if (this.status() === 'running') await this.timer.pause();
       else if (this.status() === 'paused') await this.timer.resume();
-      else await this.timer.start(Number(this.hours));
+      else {
+        const [hours, minutes, seconds] = this.fields.map((f) => Number(f.value()));
+        await this.timer.start(hours, minutes, seconds);
+      }
     } catch (e) {
-      this.error.set(String(e));
+      this.error.set(e instanceof Error ? e.message : String(e));
     }
   }
 
   protected reset() {
     this.timer.reset();
+  }
+
+  protected async reduce() {
+    await this.timer.reduce();
+    this.reduced.set(true);
+  }
+
+  protected async restore() {
+    await this.timer.restore();
+    this.reduced.set(false);
+  }
+
+  protected close() {
+    this.timer.close();
   }
 }
