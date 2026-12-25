@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 824">
+  <defs>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="674">
+      <stop offset="0" stop-color="#4de64d" />
+      <stop offset="1" stop-color="#e6e64d" />
+    </linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="674" x2="0" y2="150">
+      <stop offset="0" stop-color="#e6e64d" />
+      <stop offset="1" stop-color="#e64d4d" />
+    </linearGradient>
+  </defs>
+  <rect width="824" height="824" rx="185" fill="#0a0a0a" />
+  <g fill="none" stroke-width="76" stroke-linecap="round">
+    <path stroke="url(#b)" d="M412 674A262 262 0 0 1 335.4 161.4" />
+    <path stroke="url(#a)" d="M488.6 161.4A262 262 0 0 1 412 674" />
+  </g>
+  <!-- The Arabic letter ta, from Noto Kufi Arabic Bold (OFL-1.1) -->
+  <path fill="#fafafa" d="M349.7 537Q313.8 537 292.9 516.1Q272 495.2 272 458.5Q272 448.3 273.5 437.6Q275.1 426.8 278 416.7Q280.9 406.5 284.5 398.7H336Q333.3 411.2 331.7 424.1Q330.2 437 330.2 449.9Q330.2 467.9 340.3 479Q350.5 490.1 366.9 490.1H493.8V343.6H552V537ZM366.1 343.2Q354 343.2 347 335.6Q339.9 328 339.9 315.1Q339.9 301.8 347 294.4Q354 287 366.1 287Q378.2 287 385 294.4Q391.9 301.8 391.9 315.1Q391.9 328.4 384.9 335.8Q377.8 343.2 366.1 343.2ZM432.5 343.2Q420.4 343.2 413.4 335.6Q406.3 328 406.3 315.1Q406.3 301.8 413.4 294.4Q420.4 287 432.5 287Q444.6 287 451.5 294.4Q458.3 301.8 458.3 315.1Q458.3 328 451.3 335.6Q444.2 343.2 432.5 343.2Z" />
+</svg>
