@@ -14,6 +14,7 @@ type Field = ReturnType<typeof field>;
   styleUrl: './app.css',
   templateUrl: './app.html',
   host: {
+    '(document:keydown)': 'shortcut($event)',
     '[class.tinted]': 'background() !== null',
     '[style.background-color]': 'background()',
   },
@@ -31,6 +32,9 @@ export class App {
   protected readonly reduced = signal(false);
 
   protected readonly status = computed(() => this.timer.state().status);
+  protected readonly active = computed(
+    () => this.status() === 'running' || this.status() === 'paused',
+  );
   protected readonly label = computed(
     () =>
       ({ idle: 'Start', running: 'Pause', paused: 'Resume', finished: 'Restart' })[this.status()],
@@ -70,6 +74,25 @@ export class App {
     const size = field.max + 1;
     field.value.set(pad((Number(field.value()) + by + size) % size));
     this.error.set('');
+  }
+
+  /** Enter starts, Space pauses or resumes, Escape resets. */
+  protected shortcut(event: KeyboardEvent) {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    const button = (event.target as Element).closest('button');
+
+    if (event.key === 'Escape') {
+      if (this.status() !== 'idle') this.reset();
+      return;
+    }
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    // Leave the keys to a focused Reset, Reduce or Close button.
+    if (button && button.type !== 'submit') return;
+    // Space presses a focused Start button as usual.
+    if (event.key === ' ' && button && this.status() === 'idle') return;
+
+    event.preventDefault(); // or a focused button would act on the key too
+    if (!event.repeat && this.active() === (event.key === ' ')) this.submit();
   }
 
   protected async submit() {
