@@ -6,6 +6,7 @@ Set a duration in hours, minutes and seconds, and get a notification when it rea
 ## Features
 - Durations from one second to 99 h 59 min 59 s
 - Start, pause, resume and reset
+- Keyboard shortcuts while the app is focused: Enter starts, Space pauses or resumes, Esc resets
 - Time spent with the computer asleep still counts
 - Background fades from green to red as time runs out
 - Percentage of the time that has passed, reaching 100% when no time is left
