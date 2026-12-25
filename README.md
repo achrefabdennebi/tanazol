@@ -7,6 +7,8 @@ Set a duration in hours, and get a notification when it reaches zero.
 - Durations up to 99 hours, decimals allowed (`1.5` is 1 h 30 min)
 - Start, pause, resume and reset
 - Time spent with the computer asleep still counts
+- Background fades from green to red as time runs out
+- Reduce the window to a small always-on-top countdown at the bottom right of the screen
 
 ## Requirements
 - Go 1.26+
@@ -33,6 +35,7 @@ go test ./internal/...   # timer logic
 ## Project structure
 ```
 main.go, app.go        Wails app and bindings
+window.go              reduce, restore and close the window
 internal/countdown/    timer logic and tests
 frontend/              Angular app
 ```

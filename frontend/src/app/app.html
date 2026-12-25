@@ -1,23 +1,44 @@
-<main>
-  <output>{{ display() }}</output>
-  <form ngNativeValidate (ngSubmit)="submit()">
-    <label>
-      Hours
-      <input
-        type="number"
-        name="hours"
-        min="0.01"
-        max="99"
-        step="any"
-        required
-        [(ngModel)]="hours"
-        [disabled]="active()"
-      />
-    </label>
-    <div>
-      <button type="submit">{{ label() }}</button>
-      <button type="button" (click)="reset()">Reset</button>
-    </div>
-  </form>
-  <p class="error" role="alert">{{ error() }}</p>
-</main>
+@if (reduced()) {
+  <div class="toast">
+    <output>{{ display() }}</output>
+    <button type="button" class="icon" aria-label="Restore" title="Restore" (click)="restore()">
+      <svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z" /></svg>
+    </button>
+    <button type="button" class="icon" aria-label="Close" title="Close" (click)="close()">
+      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" /></svg>
+    </button>
+  </div>
+} @else {
+  <header>
+    <span>Timer</span>
+    <button type="button" class="icon" aria-label="Reduce" title="Reduce" (click)="reduce()">
+      <svg viewBox="0 0 16 16"><path d="M3 12h10" /></svg>
+    </button>
+    <button type="button" class="icon" aria-label="Close" title="Close" (click)="close()">
+      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" /></svg>
+    </button>
+  </header>
+  <main>
+    <output>{{ display() }}</output>
+    <form ngNativeValidate (ngSubmit)="submit()">
+      <label>
+        Hours
+        <input
+          type="number"
+          name="hours"
+          min="0.01"
+          max="99"
+          step="any"
+          required
+          [(ngModel)]="hours"
+          [disabled]="active()"
+        />
+      </label>
+      <div>
+        <button type="submit">{{ label() }}</button>
+        <button type="button" (click)="reset()">Reset</button>
+      </div>
+    </form>
+    <p class="error" role="alert">{{ error() }}</p>
+  </main>
+}

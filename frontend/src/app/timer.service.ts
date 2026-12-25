@@ -13,6 +13,9 @@ declare global {
           Pause(): Promise<void>;
           Resume(): Promise<void>;
           Reset(): Promise<void>;
+          Reduce(workWidth: number, workHeight: number): Promise<void>;
+          Restore(workWidth: number, workHeight: number): Promise<void>;
+          Close(): Promise<void>;
         };
       };
     };
@@ -41,4 +44,7 @@ export class TimerService {
   pause = () => window.go.main.App.Pause();
   resume = () => window.go.main.App.Resume();
   reset = () => window.go.main.App.Reset();
+  reduce = () => window.go.main.App.Reduce(screen.availWidth, screen.availHeight);
+  restore = () => window.go.main.App.Restore(screen.availWidth, screen.availHeight);
+  close = () => window.go.main.App.Close();
 }

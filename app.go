@@ -13,6 +13,10 @@ import (
 type App struct {
 	ctx   context.Context
 	timer *countdown.Countdown
+
+	// Window state, see window.go.
+	reduced               bool
+	fullWidth, fullHeight int
 }
 
 func NewApp() *App {

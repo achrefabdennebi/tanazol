@@ -17,6 +17,7 @@ export class App {
 
   protected hours = 1;
   protected readonly error = signal('');
+  protected readonly reduced = signal(false);
 
   private readonly status = computed(() => this.timer.state().status);
   protected readonly active = computed(
@@ -52,5 +53,19 @@ export class App {
 
   protected reset() {
     this.timer.reset();
+  }
+
+  protected async reduce() {
+    await this.timer.reduce();
+    this.reduced.set(true);
+  }
+
+  protected async restore() {
+    await this.timer.restore();
+    this.reduced.set(false);
+  }
+
+  protected close() {
+    this.timer.close();
   }
 }

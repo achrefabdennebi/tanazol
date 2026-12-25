@@ -1,5 +1,19 @@
-:host { display: grid; place-items: center; width: 100%; min-height: 100vh; transition: background-color .3s linear; }
+:host { display: flex; flex-direction: column; width: 100%; height: 100vh; transition: background-color .3s linear; }
 /* The tint is always light, so keep text and controls dark even in dark mode. */
 :host(.tinted) { color: #111; color-scheme: light; }
 .error { color: #d33; min-height: 1.2em; }
 :host(.tinted) .error { color: inherit; }
+
+/* The window has no native frame: these are what the user drags it by. */
+header, .toast { --wails-draggable: drag; display: flex; align-items: center; gap: .25rem; user-select: none; cursor: default; }
+header { padding: .5rem .5rem .5rem 1rem; }
+header span, .toast output { flex: 1; }
+main { margin: auto; }
+main output { font-size: min(7rem, 20vw); line-height: 1.2; }
+
+.toast { height: 100%; padding: 0 .75rem 0 1.25rem; }
+.toast output { font-size: 2.25rem; }
+
+.icon { --wails-draggable: no-drag; display: grid; place-items: center; width: 2rem; height: 2rem; margin: 0; padding: 0; border: 0; border-radius: .375rem; background: none; color: inherit; }
+.icon:hover { background: rgb(128 128 128 / .3); }
+.icon svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; }

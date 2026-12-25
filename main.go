@@ -16,8 +16,11 @@ func main() {
 	app := NewApp()
 	err := wails.Run(&options.App{
 		Title:       "Timer",
-		Width:       420,
-		Height:      360,
+		Width:       windowWidth,
+		Height:      windowHeight,
+		MinWidth:    windowMinWidth,
+		MinHeight:   windowMinHeight,
+		Frameless:   true, // the frontend draws the title bar, so the toast has none
 		AssetServer: &assetserver.Options{Assets: assets},
 		OnStartup:   app.startup,
 		OnShutdown:  app.shutdown,
