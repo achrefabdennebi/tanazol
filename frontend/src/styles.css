@@ -11,6 +11,10 @@
   --border: #e5e5e5;
   --ring: #a1a1a1;
   --destructive: #e7000b;
+  /* The countdown digits, from all the time left to none */
+  --time-full: #16a34a;
+  --time-half: #b98000;
+  --time-out: #dc2626;
   --radius: .625rem;
   font-family: 'Geist Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -25,6 +29,9 @@
     --border: #2e2e2e;
     --ring: #737373;
     --destructive: #ff6467;
+    --time-full: #4de64d;
+    --time-half: #e6e64d;
+    --time-out: #ff5c5c;
   }
 }
 

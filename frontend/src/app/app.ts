@@ -29,8 +29,6 @@ const INDICATORS: Record<Status, { label: string; path: string }> = {
   templateUrl: './app.html',
   host: {
     '(document:keydown)': 'shortcut($event)',
-    '[class.tinted]': 'background() !== null',
-    '[style.background-color]': 'background()',
   },
 })
 export class App {
@@ -62,11 +60,14 @@ export class App {
     return `${Math.floor(((totalSeconds - remainingSeconds) * 100) / totalSeconds)}%`;
   });
 
-  /** Green (hue 120) at the start, through yellow, to red (hue 0) at the end. */
-  protected readonly background = computed(() => {
+  /** Colour of the digits: green at the start, through yellow, to red at the end. */
+  protected readonly timeColor = computed(() => {
     const { status, remainingSeconds, totalSeconds } = this.timer.state();
     if (status === 'idle' || totalSeconds <= 0) return null;
-    return `hsl(${(120 * remainingSeconds) / totalSeconds} 75% 60%)`;
+    const left = remainingSeconds / totalSeconds;
+    return left > 0.5
+      ? `color-mix(in oklab, var(--time-full) ${(left - 0.5) * 200}%, var(--time-half))`
+      : `color-mix(in oklab, var(--time-half) ${left * 200}%, var(--time-out))`;
   });
 
   /** Keeps the last two digits, so typing into a full field still works. */

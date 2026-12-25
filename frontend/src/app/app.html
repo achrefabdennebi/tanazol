@@ -1,6 +1,6 @@
 @if (reduced()) {
   <div class="toast">
-    <output>{{ display() }}</output>
+    <output [style.color]="timeColor()">{{ display() }}</output>
     @if (percent(); as percent) {
       <span class="badge"
         ><svg viewBox="0 0 24 24" role="img" [attr.aria-label]="indicator().label">
@@ -55,7 +55,7 @@
           }
         </fieldset>
       } @else {
-        <output>{{ display() }}</output>
+        <output [style.color]="timeColor()">{{ display() }}</output>
       }
       <p class="error" role="alert">{{ error() }}</p>
     </div>

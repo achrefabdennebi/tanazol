@@ -11,7 +11,8 @@ Set a duration in hours, minutes and seconds, and get a notification when it rea
 - Keyboard shortcuts while the app is focused: Enter starts, Space stops or resumes, Esc resets
 - Click in the window to stop or resume
 - Time spent with the computer asleep still counts
-- Background fades from green to red as time runs out
+- Countdown digits fade from green to red as time runs out
+- Light or dark, following the system setting
 - Percentage of the time that has passed, reaching 100% when no time is left
 - Reduce the window to a small always-on-top countdown at the bottom right of the screen
 
