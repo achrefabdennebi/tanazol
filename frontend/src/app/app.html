@@ -2,68 +2,81 @@
   <div class="toast">
     <output>{{ display() }}</output>
     <button type="button" class="icon" aria-label="Restore" title="Restore" (click)="restore()">
-      <svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z" /></svg>
+      <svg viewBox="0 0 24 24"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" /></svg>
     </button>
     <button type="button" class="icon" aria-label="Close" title="Close" (click)="close()">
-      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" /></svg>
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
     </button>
   </div>
 } @else {
   <header>
+    <svg viewBox="0 0 24 24">
+      <path d="M10 2h4M12 14l3-3" />
+      <circle cx="12" cy="14" r="8" />
+    </svg>
     <span>Timer</span>
     <button type="button" class="icon" aria-label="Reduce" title="Reduce" (click)="reduce()">
-      <svg viewBox="0 0 16 16"><path d="M3 12h10" /></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
     </button>
     <button type="button" class="icon" aria-label="Close" title="Close" (click)="close()">
-      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" /></svg>
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
     </button>
   </header>
   <main>
-    <output>{{ display() }}</output>
-    <form ngNativeValidate (ngSubmit)="submit()">
-      <div class="duration">
-        <label>
-          Hours
-          <input
-            type="number"
-            name="hours"
-            min="0"
-            max="99"
-            required
-            [(ngModel)]="hours"
-            [disabled]="active()"
-          />
-        </label>
-        <label>
-          Minutes
-          <input
-            type="number"
-            name="minutes"
-            min="0"
-            max="59"
-            required
-            [(ngModel)]="minutes"
-            [disabled]="active()"
-          />
-        </label>
-        <label>
-          Seconds
-          <input
-            type="number"
-            name="seconds"
-            min="0"
-            max="59"
-            required
-            [(ngModel)]="seconds"
-            [disabled]="active()"
-          />
-        </label>
+    <form (submit)="$event.preventDefault(); submit()">
+      @if (status() === 'idle') {
+        <fieldset aria-label="Duration">
+          @for (field of fields; track field.name) {
+            @if (!$first) {
+              <span class="colon" aria-hidden="true">:</span>
+            }
+            <label class="field">
+              <input
+                #input
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                [name]="field.name"
+                [value]="field.value()"
+                [attr.aria-invalid]="+field.value() > field.max"
+                (focus)="input.select()"
+                (mousedown)="$event.preventDefault(); input.focus(); input.select()"
+                (input)="edit(field, input)"
+                (blur)="field.value.set(pad(+field.value()))"
+                (keydown.arrowup)="step(field, 1, $event)"
+                (keydown.arrowdown)="step(field, -1, $event)"
+              />
+              {{ field.name }}
+            </label>
+          }
+        </fieldset>
+      } @else {
+        <div class="clock">
+          <p class="status">{{ caption() }}</p>
+          <output>{{ display() }}</output>
+        </div>
+      }
+      <div class="actions">
+        <button type="submit" class="button primary">
+          <svg viewBox="0 0 24 24">
+            @if (status() === 'running') {
+              <path d="M8 5v14M16 5v14" />
+            } @else {
+              <path d="m6 3 14 9-14 9z" />
+            }
+          </svg>
+          {{ label() }}
+        </button>
+        @if (status() !== 'idle') {
+          <button type="button" class="button outline" (click)="reset()">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5" />
+            </svg>
+            Reset
+          </button>
+        }
       </div>
-      <div>
-        <button type="submit">{{ label() }}</button>
-        <button type="button" (click)="reset()">Reset</button>
-      </div>
+      <p class="error" role="alert">{{ error() }}</p>
     </form>
-    <p class="error" role="alert">{{ error() }}</p>
   </main>
 }
