@@ -41,9 +41,6 @@ button:focus-visible { outline: 3px solid color-mix(in srgb, var(--ring) 60%, tr
 .toast { box-sizing: border-box; height: 100%; padding: 0 .75rem 0 1.25rem; border: 1px solid var(--border); }
 .toast output { font-size: 2.25rem; }
 .toast .icon:first-of-type { margin-left: auto; }
-.badge { display: inline-flex; align-items: center; gap: .25rem; padding: .125rem .375rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--surface); font-size: .6875rem; font-weight: 500; line-height: 1rem; font-variant-numeric: tabular-nums; }
-.badge svg { width: .75rem; height: .75rem; }
-.toast .badge { margin-left: .25rem; }
 
 .icon { --wails-draggable: no-drag; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: calc(var(--radius) - 2px); background: none; }
 .icon:hover { background: var(--accent); }
