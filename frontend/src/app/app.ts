@@ -49,10 +49,6 @@ export class App {
   protected readonly active = computed(
     () => this.status() === 'running' || this.status() === 'paused',
   );
-  protected readonly label = computed(
-    () =>
-      ({ idle: 'Start', running: 'Pause', paused: 'Resume', finished: 'Restart' })[this.status()],
-  );
   protected readonly indicator = computed(() => INDICATORS[this.status()]);
   protected readonly display = computed(() => {
     const s = this.timer.state().remainingSeconds;
@@ -87,40 +83,39 @@ export class App {
     this.error.set('');
   }
 
-  /** Enter starts, Space pauses or resumes, Escape resets. */
+  /** Enter starts, Space (or a click in the window) stops or resumes, Escape resets. */
   protected shortcut(event: KeyboardEvent) {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
-    const button = (event.target as Element).closest('button');
-
     if (event.key === 'Escape') {
       if (this.status() !== 'idle') this.reset();
       return;
     }
     if (event.key !== 'Enter' && event.key !== ' ') return;
-    // Leave the keys to a focused Reset, Reduce or Close button.
-    if (button && button.type !== 'submit') return;
-    // Space presses a focused Start button as usual.
-    if (event.key === ' ' && button && this.status() === 'idle') return;
+    // Leave the keys to a focused Reduce or Close button.
+    if ((event.target as Element).closest('button')) return;
 
-    event.preventDefault(); // or a focused button would act on the key too
-    if (!event.repeat && this.active() === (event.key === ' ')) this.submit();
+    event.preventDefault();
+    if (event.repeat) return;
+    if (event.key === ' ') this.toggle();
+    else if (!this.active()) this.start();
   }
 
-  protected async submit() {
+  protected async toggle() {
+    if (this.status() === 'running') await this.timer.pause();
+    else if (this.status() === 'paused') await this.timer.resume();
+  }
+
+  private async start() {
     this.error.set('');
+    const [hours, minutes, seconds] = this.fields.map((f) => Number(f.value()));
     try {
-      if (this.status() === 'running') await this.timer.pause();
-      else if (this.status() === 'paused') await this.timer.resume();
-      else {
-        const [hours, minutes, seconds] = this.fields.map((f) => Number(f.value()));
-        await this.timer.start(hours, minutes, seconds);
-      }
+      await this.timer.start(hours, minutes, seconds);
     } catch (e) {
       this.error.set(e instanceof Error ? e.message : String(e));
     }
   }
 
-  protected reset() {
+  private reset() {
     this.timer.reset();
   }
 
