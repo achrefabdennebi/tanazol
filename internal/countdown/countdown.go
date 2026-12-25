@@ -17,8 +17,9 @@ const (
 	Finished Status = "finished"
 )
 
-// MaxHours is the longest duration the user can set.
-const MaxHours = 99.0
+// MaxHours is the largest hours value the user can set, so the longest
+// duration is 99:59:59.
+const MaxHours = 99
 
 type State struct {
 	Status           Status `json:"status"`
@@ -45,12 +46,12 @@ func NewWithClock(now func() time.Time) *Countdown {
 	return &Countdown{now: now, status: Idle}
 }
 
-func (c *Countdown) Start(hours float64) error {
-	if math.IsNaN(hours) || hours <= 0 || hours > MaxHours {
-		return errors.New("duration must be more than 0 and at most 99 hours")
+func (c *Countdown) Start(hours, minutes, seconds int) error {
+	if hours < 0 || hours > MaxHours || minutes < 0 || minutes > 59 || seconds < 0 || seconds > 59 {
+		return errors.New("hours must be 0 to 99, minutes and seconds 0 to 59")
 	}
-	d := time.Duration(hours * float64(time.Hour))
-	if d < time.Second {
+	d := time.Duration(hours)*time.Hour + time.Duration(minutes)*time.Minute + time.Duration(seconds)*time.Second
+	if d == 0 {
 		return errors.New("duration must be at least one second")
 	}
 	c.mu.Lock()

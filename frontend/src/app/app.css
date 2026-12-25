@@ -11,6 +11,9 @@ header span, .toast output { flex: 1; }
 main { margin: auto; }
 main output { font-size: min(7rem, 20vw); line-height: 1.2; }
 
+.duration { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+.duration label { display: grid; justify-items: center; gap: .25rem; }
+
 .toast { height: 100%; padding: 0 .75rem 0 1.25rem; }
 .toast output { font-size: 2.25rem; }
 

@@ -21,19 +21,44 @@
   <main>
     <output>{{ display() }}</output>
     <form ngNativeValidate (ngSubmit)="submit()">
-      <label>
-        Hours
-        <input
-          type="number"
-          name="hours"
-          min="0.01"
-          max="99"
-          step="any"
-          required
-          [(ngModel)]="hours"
-          [disabled]="active()"
-        />
-      </label>
+      <div class="duration">
+        <label>
+          Hours
+          <input
+            type="number"
+            name="hours"
+            min="0"
+            max="99"
+            required
+            [(ngModel)]="hours"
+            [disabled]="active()"
+          />
+        </label>
+        <label>
+          Minutes
+          <input
+            type="number"
+            name="minutes"
+            min="0"
+            max="59"
+            required
+            [(ngModel)]="minutes"
+            [disabled]="active()"
+          />
+        </label>
+        <label>
+          Seconds
+          <input
+            type="number"
+            name="seconds"
+            min="0"
+            max="59"
+            required
+            [(ngModel)]="seconds"
+            [disabled]="active()"
+          />
+        </label>
+      </div>
       <div>
         <button type="submit">{{ label() }}</button>
         <button type="button" (click)="reset()">Reset</button>

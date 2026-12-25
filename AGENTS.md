@@ -1,7 +1,7 @@
 # Agent instructions
 
 Desktop countdown timer: Wails v2 (Go) with an Angular 22 frontend.
-The user sets a duration in hours and gets a notification when it ends.
+The user sets a duration in hours, minutes and seconds and gets a notification when it ends.
 
 ## Layout
 - `main.go`: Wails setup, embeds `frontend/dist`

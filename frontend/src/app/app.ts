@@ -16,6 +16,8 @@ export class App {
   private readonly timer = inject(TimerService);
 
   protected hours = 1;
+  protected minutes = 0;
+  protected seconds = 0;
   protected readonly error = signal('');
   protected readonly reduced = signal(false);
 
@@ -45,7 +47,7 @@ export class App {
     try {
       if (this.status() === 'running') await this.timer.pause();
       else if (this.status() === 'paused') await this.timer.resume();
-      else await this.timer.start(Number(this.hours));
+      else await this.timer.start(this.hours, this.minutes, this.seconds);
     } catch (e) {
       this.error.set(String(e));
     }
