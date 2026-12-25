@@ -44,6 +44,13 @@ export class App {
     return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(pad).join(':');
   });
 
+  /** Share of the time that has passed. Rounded down, so 100% means no time is left. */
+  protected readonly percent = computed(() => {
+    const { status, remainingSeconds, totalSeconds } = this.timer.state();
+    if (status === 'idle' || totalSeconds <= 0) return null;
+    return `${Math.floor(((totalSeconds - remainingSeconds) * 100) / totalSeconds)}%`;
+  });
+
   /** Green (hue 120) at the start, through yellow, to red (hue 0) at the end. */
   protected readonly background = computed(() => {
     const { status, remainingSeconds, totalSeconds } = this.timer.state();

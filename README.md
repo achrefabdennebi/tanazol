@@ -8,6 +8,7 @@ Set a duration in hours, minutes and seconds, and get a notification when it rea
 - Start, pause, resume and reset
 - Time spent with the computer asleep still counts
 - Background fades from green to red as time runs out
+- Percentage of the time that has passed, reaching 100% when no time is left
 - Reduce the window to a small always-on-top countdown at the bottom right of the screen
 
 ## Requirements
