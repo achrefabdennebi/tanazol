@@ -3,7 +3,8 @@
   "name": "tanazol",
   "outputfilename": "tanazol",
   "info": {
-    "productName": "Tanazol"
+    "productName": "Tanazol",
+    "productVersion": "0.1.0"
   },
   "frontend:install": "npm install",
   "frontend:build": "npm run build",
