@@ -1,0 +1,112 @@
+name: Release
+
+# Push a tag like v0.1.0 to build the app and publish a GitHub Release.
+# A tag with a hyphen, like v0.1.0-rc.1, makes a pre-release.
+# "Run workflow" in the Actions tab builds the app without releasing it.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            platform: darwin/universal
+            target: macos-universal
+          - os: windows-latest
+            platform: windows/amd64
+            target: windows-amd64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches wails.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          expected="${GITHUB_REF_NAME#v}"
+          actual="$(node -p "require('./wails.json').info.productVersion")"
+          if [ "${expected%%-*}" != "$actual" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match productVersion $actual in wails.json"
+            exit 1
+          fi
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4
+
+      - name: Install NSIS
+        if: runner.os == 'Windows'
+        run: |
+          choco install nsis -y --no-progress
+          echo "C:/Program Files (x86)/NSIS" >> "$GITHUB_PATH"
+
+      - name: Build app
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then nsis="-nsis"; else nsis=""; fi
+          wails build -platform ${{ matrix.platform }} -clean $nsis
+
+      - name: Package
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then version="$GITHUB_REF_NAME"; else version="dev"; fi
+          name="tanazol-$version-${{ matrix.target }}"
+          mkdir dist
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            # ditto keeps the .app's permissions, which a plain zip would lose.
+            ditto -c -k --keepParent build/bin/*.app "dist/$name.zip"
+          else
+            cp build/bin/*-installer.exe "dist/$name-installer.exe"
+            cp build/bin/tanazol.exe "dist/$name.exe"
+          fi
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # The release notes are this version's section of CHANGELOG.md.
+          awk -v v="${version%%-*}" '
+            /^## \[/ { if (found) exit; if (index($0, "[" v "]")) { found=1; next } }
+            found
+          ' CHANGELOG.md > notes.md
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "Tanazol $GITHUB_REF_NAME" \
+            --notes-file notes.md \
+            $prerelease
