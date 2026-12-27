@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          - os: macos-15-intel # same runner as release.yml
             platform: darwin/universal
             name: tanazol-macos
           - os: windows-latest
