@@ -18,7 +18,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          # Intel: the Apple Silicon runners behind macos-latest can be out of capacity.
+          # The universal build runs on both kinds of Mac either way.
+          - os: macos-15-intel
             platform: darwin/universal
             target: macos-universal
           - os: windows-latest
