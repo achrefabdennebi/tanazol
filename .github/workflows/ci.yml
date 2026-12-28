@@ -58,6 +58,10 @@ jobs:
       - name: Build app
         run: wails build -platform ${{ matrix.platform }} -clean
 
+      - name: Package the .dmg
+        if: runner.os == 'macOS'
+        run: build/darwin/dmg.sh build/bin/Tanazol.dmg
+
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}

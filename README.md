@@ -16,7 +16,19 @@ Set a duration in hours, minutes and seconds, and get a notification when it rea
 - Percentage of the time that has passed, reaching 100% when no time is left
 - Reduce the window to a small always-on-top countdown at the bottom right of the screen
 
-## Requirements
+## Install
+Download the latest version from the [releases page](https://github.com/achrefabdennebi/tanazol/releases).
+
+**macOS:** open the `.dmg` and drag Tanazol onto the Applications folder.
+The app is not signed with an Apple certificate, so macOS blocks it the first time:
+1. Open Tanazol from Applications, then close the warning.
+2. Open **System Settings → Privacy & Security** and scroll down.
+3. Click **Open Anyway** next to Tanazol, and confirm.
+
+**Windows:** run the `-installer.exe` file, or use the other `.exe` without installing.
+If Windows shows a warning, click **More info**, then **Run anyway**.
+
+## Build requirements
 - Go 1.26+
 - Node.js 22.22.3+
 - Wails CLI: `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4`
@@ -36,12 +48,14 @@ To test the notification quickly, set 0 hours, 0 minutes and 10 seconds.
 ```sh
 wails build              # output in build/bin
 go test ./internal/...   # timer logic
+build/darwin/dmg.sh Tanazol.dmg   # macOS only, after wails build
 ```
 
 ## Project structure
 ```
 main.go, app.go        Wails app and bindings
 window.go              reduce, restore and close the window
+build/darwin/dmg.*     the macOS .dmg and its install window
 internal/countdown/    timer logic and tests
 frontend/              Angular app
 frontend/public/logo.svg   logo; favicon.ico and the icons in build/ are rendered from it

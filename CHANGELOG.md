@@ -3,6 +3,10 @@
 All notable changes to Tanazol are listed here.
 Versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+- macOS: download a `.dmg` instead of a `.zip`, and drag Tanazol onto the Applications folder to install it.
+
 ## [0.1.0] - 2026-12-26
 
 First release.

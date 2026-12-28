@@ -71,8 +71,7 @@ jobs:
           name="tanazol-$version-${{ matrix.target }}"
           mkdir dist
           if [ "$RUNNER_OS" = "macOS" ]; then
-            # ditto keeps the .app's permissions, which a plain zip would lose.
-            ditto -c -k --keepParent build/bin/*.app "dist/$name.zip"
+            build/darwin/dmg.sh "dist/$name.dmg"
           else
             cp build/bin/*-installer.exe "dist/$name-installer.exe"
             cp build/bin/tanazol.exe "dist/$name.exe"
